@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "vite build web && node -e \"require('node:fs').copyFileSync('LICENSE','web/dist/LICENSE.txt')\""
+  },
+  "dependencies": {
+    "cytoscape": "^3.35.1",
+    "lucide-react": "^1.96.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "license": "MIT"
+}

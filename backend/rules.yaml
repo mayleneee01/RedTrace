@@ -1,0 +1,24 @@
+- {tech: T1059.001, image: 'powershell|pwsh', command: '\s-(enc(odedcommand)?|windowstyle\s+hidden)\b', suspicious: true, reason: PowerShell used an encoded command flag or a hidden window, confidence: medium}
+- {tech: T1059.003, image: cmd, parent: '\.(scr|vbs)$|\\(python|winword|excel)\.exe$', suspicious: true, reason: A script or non-shell application started cmd.exe, confidence: medium}
+- {tech: T1059.005, image: 'wscript|cscript', command: '\.vbs\b', reason: Windows Script Host opened a VBScript file, confidence: high}
+- {tech: T1059.007, image: 'wscript|cscript', command: '\.js\b', reason: Windows Script Host opened a JavaScript file, confidence: high}
+- {tech: T1033, image: whoami, reason: A user identity utility ran, confidence: high}
+- {tech: T1082, image: 'systeminfo|hostname', reason: A system information utility ran, confidence: high}
+- {tech: T1016, image: ipconfig, reason: An IP configuration utility ran, confidence: medium}
+- {tech: T1049, image: netstat, reason: A network connection listing utility ran, confidence: high}
+- {tech: T1057, image: tasklist, reason: A process listing utility ran, confidence: high}
+- {tech: T1087.001, image: 'net1?', command: '\susers?\s*$', reason: Net requested the local account list, confidence: high}
+- {tech: T1069.001, image: 'net1?', command: '\slocalgroup\s*$', reason: Net requested local group information, confidence: high}
+- {tech: T1012, image: reg, command: '\squery\b', reason: A registry query was observed, confidence: high}
+- {tech: T1007, image: sc, command: '\squery(ex)?\b', reason: A Windows service query was observed, confidence: high}
+- {tech: T1053.005, event: 4698, details: '\\(temp|users\\public)\\', suspicious: true, reason: A new scheduled task references Temp or Public, confidence: high}
+- {tech: T1543.003, event: 4697, service: '\\(powershell|cmd|pwsh)\.exe\b', suspicious: true, reason: A new service references a command interpreter, confidence: high}
+- {tech: T1136, event: 4720, reason: Windows recorded account creation, confidence: high}
+- {tech: T1547.001, event: 13, target: '\\currentversion\\run(once)?\\', details: '\\(temp|users\\public)\\', suspicious: true, reason: An autorun entry references Temp or Public, confidence: high}
+- {tech: T1047, image: 'cmd|powershell|pwsh|wscript', parent: '\\wmiprvse\.exe$', reason: WMI Provider Host launched an interpreter, confidence: high, suspicious: true}
+- {tech: T1059.001, image: 'powershell|pwsh', parent: '\\(control|python|winword|excel|wmiprvse)\.exe$', reason: An application or WMI provider started PowerShell, confidence: medium, suspicious: true}
+- {tech: T1003.001, event: 10, process: '\\(powershell|wsmprovhost|pwsh)\.exe$', victim: '\\lsass\.exe$', access: '^0x(1fffff|1f3fff|1010|1410)$', reason: A scripting process received LSASS memory read rights. Credential extraction is unconfirmed., confidence: medium, suspicious: true}
+- {tech: T1021.002, event: 5145, share: '\\admin\$$', file: '^psexesvc\.exe$', src: '^(?!127\.|::1$|-).+', reason: An access check targeted the PsExec service file on ADMIN$. Transfer is unconfirmed., confidence: medium, suspicious: true}
+- {tech: T1543.003, event: 4697, service: '\\(users\\public|temp|appdata)\\', reason: A new service references a potentially user-writable location, confidence: medium, suspicious: true}
+- {tech: T1070.004, image: 'sdelete(64)?', parent: '\\(powershell|cmd)\.exe$', reason: A shell launched a secure deletion utility. Deletion is unconfirmed., confidence: medium, suspicious: true}
+- {tech: T1569.002, image: psexesvc, parent: '\\services\.exe$', reason: Service Control Manager started the PsExec service, confidence: high, suspicious: true}

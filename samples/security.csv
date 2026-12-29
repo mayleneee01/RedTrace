@@ -1,0 +1,4 @@
+EventID,TimeCreated,Computer,SubjectUserName,NewProcessName,NewProcessId,ProcessId,ParentProcessName,TaskContent
+4688,2025-01-05T12:01:01Z,LAB,Analyst,C:\Windows\System32\whoami.exe,0x1c,0x10,C:\Windows\System32\cmd.exe,
+4688,2025-01-05T12:01:00Z,LAB,Analyst,C:\Windows\System32\cmd.exe,0x10,0x8,C:\Windows\explorer.exe,
+4698,2025-01-05T12:02:00Z,LAB,Analyst,,,,,C:\Temp\demo.exe

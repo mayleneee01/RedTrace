@@ -1,0 +1,14 @@
+RedTrace.zip
+core
+core.*
+
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.db*
+data/enterprise-attack.json
+
+RedTrace-Visualizer.zip
+
+*-Deploy.zip
